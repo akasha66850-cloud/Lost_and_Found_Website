@@ -1,0 +1,10 @@
+.report-card { max-width: 780px; }
+.report-form { display: flex; flex-direction: column; gap: 18px; }
+.report-type-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.report-type-btn { min-height: 44px; border-radius: 12px; border: 1.5px solid var(--border-color); background: var(--bg-subtle); color: var(--text-secondary); font-weight: 600; cursor: pointer; transition: all var(--transition-fast); }
+.report-type-btn.is-lost { background: var(--lost-bg); border-color: #fca5a5; color: var(--lost-text); }
+.report-type-btn.is-found { background: var(--found-bg); border-color: #86efac; color: var(--found-text); }
+.report-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.report-found-box { padding: 16px; border-radius: 14px; background: var(--bg-subtle); border: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 14px; }
+.report-actions { display: flex; justify-content: flex-end; gap: 10px; padding-top: 6px; }
+@media (max-width: 640px) { .report-grid-2 { grid-template-columns: 1fr; } }

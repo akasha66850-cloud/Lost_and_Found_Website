@@ -1,0 +1,9 @@
+{
+  "name": "lost-found-app",
+  "version": "1.0.0",
+  "description": "Lost and Found MERN App",
+  "scripts": {
+    "build": "cd backend && npm install",
+    "start": "node backend/server.js"
+  }
+}
