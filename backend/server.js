@@ -63,6 +63,33 @@ app.use(
 app.use(express.json({ limit: '10kb' }));
 app.use(mongoSanitize());
 
+// Lazy cached MongoDB connection for both local server and Vercel serverless
+let dbConnectPromise = null;
+const connectDB = async () => {
+  if (mongoose.connection.readyState === 1) return;
+  if (!dbConnectPromise) {
+    dbConnectPromise = mongoose
+      .connect(process.env.MONGO_URI, {
+        serverSelectionTimeoutMS: 10000,
+        socketTimeoutMS: 45000,
+      })
+      .catch((err) => {
+        dbConnectPromise = null;
+        throw err;
+      });
+  }
+  await dbConnectPromise;
+};
+
+app.use('/api', async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    next(err);
+  }
+});
+
 // ── Routes ──────────────────────────────────────────────────────────────────
 app.use('/api', generalLimiter);
 app.use('/api', authRoutes);
@@ -88,23 +115,23 @@ process.on('unhandledRejection', (reason) => {
   process.exit(1);
 });
 
-mongoose
-  .connect(process.env.MONGO_URI, {
-    serverSelectionTimeoutMS: 10000,
-    socketTimeoutMS: 45000,
-  })
-  .then(() => {
-    console.log('==> MongoDB connected successfully!');
-    const sweepInterval = setInterval(() => {
-      expireOverdueClaims().catch((err) => console.error('Expiry sweep error:', err.message));
-    }, 30 * 60 * 1000);
-    sweepInterval.unref();
+if (require.main === module) {
+  connectDB()
+    .then(() => {
+      console.log('==> MongoDB connected successfully!');
+      const sweepInterval = setInterval(() => {
+        expireOverdueClaims().catch((err) => console.error('Expiry sweep error:', err.message));
+      }, 30 * 60 * 1000);
+      sweepInterval.unref();
 
-    app.listen(PORT, '0.0.0.0', () => {
-      console.log(`==> Server running on port ${PORT}`);
+      app.listen(PORT, '0.0.0.0', () => {
+        console.log(`==> Server running on port ${PORT}`);
+      });
+    })
+    .catch((err) => {
+      console.error('==> MongoDB connection FAILED:', err.message);
+      process.exit(1);
     });
-  })
-  .catch((err) => {
-    console.error('==> MongoDB connection FAILED:', err.message);
-    process.exit(1);
-  });
+}
+
+module.exports = app;
