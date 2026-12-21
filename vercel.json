@@ -1,5 +1,6 @@
 {
   "version": 2,
+  "framework": null,
   "installCommand": "if [ -d backend ]; then npm install --prefix backend --no-audit --no-fund && npm install --prefix frontend --no-audit --no-fund; else npm install --no-audit --no-fund; fi",
   "buildCommand": "if [ -d frontend ]; then npm run build --prefix frontend; fi",
   "outputDirectory": "frontend/dist",
