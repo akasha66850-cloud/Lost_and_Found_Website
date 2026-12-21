@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "installCommand": "npm install --prefix backend && npm install --prefix frontend",
+  "installCommand": "if [ -d backend ]; then npm install --prefix backend --no-audit --no-fund && npm install --prefix frontend --no-audit --no-fund; else npm install --no-audit --no-fund; fi",
   "buildCommand": "npm run build --prefix frontend",
   "outputDirectory": "frontend/dist",
   "functions": {
@@ -9,13 +9,7 @@
     }
   },
   "rewrites": [
-    {
-      "source": "/api/(.*)",
-      "destination": "/api/index.js"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+    { "source": "/api/(.*)", "destination": "/api/index.js" },
+    { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
