@@ -53,6 +53,7 @@ lost-found-app/
 │   ├── tests/
 │   │   ├── authReset.test.js
 │   │   ├── claims.test.js
+│   │   ├── dashboard.test.js
 │   │   └── notifications.test.js
 │   ├── utils/
 │   │   ├── AppError.js
@@ -76,12 +77,25 @@ lost-found-app/
 │   │   ├── api/
 │   │   │   └── axios.js
 │   │   ├── components/
+│   │   │   ├── AppLayout.jsx
 │   │   │   ├── AuthPage.jsx
-│   │   │   ├── Dashboard.jsx
 │   │   │   ├── ClaimModal.jsx
-│   │   │   ├── MyClaims.jsx
-│   │   │   ├── ClaimsOnMyItems.jsx
-│   │   │   └── NotificationPreferences.jsx
+│   │   │   ├── ImageCapture.jsx
+│   │   │   └── ui/
+│   │   ├── context/
+│   │   │   └── ToastContext.jsx
+│   │   ├── pages/
+│   │   │   ├── DashboardPage.jsx
+│   │   │   ├── BrowseItemsPage.jsx
+│   │   │   ├── ReportItemPage.jsx
+│   │   │   ├── MyItemsPage.jsx
+│   │   │   ├── MyClaimsPage.jsx
+│   │   │   ├── ClaimsOnMyItemsPage.jsx
+│   │   │   ├── NotificationsPage.jsx
+│   │   │   └── AccountSettingsPage.jsx
+│   │   ├── styles/
+│   │   │   ├── tokens.css
+│   │   │   └── global.css
 │   │   ├── App.jsx
 │   │   ├── main.jsx
 │   │   └── App.css
@@ -296,12 +310,15 @@ MIT License — free to use, modify, and distribute.
 - **8 Protected Pages**:
   - `/dashboard`: Real-time MongoDB analytics (Total / Lost / Found / Returned stat cards, Lost vs Found donut chart, 3M/6M/12M monthly bar chart, status breakdown bars, recovery rate, recently reported items, recent handovers, top locations).
   - `/items`: Server-side paginated & filtered Browse All Items grid with details modal and Claim / Found-Report modal.
-  - `/report`: Report & Edit Item form with **`<ImageCapture />`** (live device camera via `getUserMedia`, front/back switch, canvas JPEG resize ≤ 1600px, and drag-and-drop / file picker upload).
+  - `/report`: Balanced two-column Report & Edit Item layout with **`<ImageCapture />`** (live device camera via `getUserMedia`, front/back switch, canvas JPEG resize ≤ 1600px, drag-and-drop upload), **Live preview** card, **Who sees what** privacy summary, and **Tips for a good report**.
   - `/my-items`: Manage your posted items with claim counts, Edit, and Delete confirmation.
   - `/my-claims`: Responsive table (mobile cards) tracking verification status, deadlines, owner contact after approval, and handover confirmation.
   - `/claims-on-my-items`: Pending claim queue comparing claimant answers beside your expected answer, handover confirmation panel, and recently completed handovers.
   - `/notifications`: Master and per-category email notification toggles.
   - `/settings`: Profile name editor, Clerk account management, and sign-out.
+- **Navigation & Auth Polish**:
+  - Collapsible dark navy sidebar (`AppLayout`) with pinned bottom **Logout** footer and mobile slide-out drawer.
+  - Blurred campus auth backdrop (`AuthPage`) supporting Clerk password sign-in, sign-up, password reset, and `needs_second_factor` / `needs_client_trust` email verification.
 - **New Backend Endpoints**:
   - `GET /api/dashboard/stats?months=3|6|12` (auth): MongoDB aggregations for analytics.
   - `GET /api/items/mine` (auth): Current user's items with `claimsReceivedCount` and `pendingClaimsCount`.

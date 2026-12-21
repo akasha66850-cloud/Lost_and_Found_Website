@@ -4,11 +4,11 @@
 .dash-bottom-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .dash-donut-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .dash-donut-legend { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.dash-legend-pill { padding: 10px 12px; border-radius: 12px; background: var(--bg-subtle); border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; font-size: 13px; }
+.dash-legend-pill { padding: 10px 12px; border-radius: 12px; background: var(--bg-subtle); border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 600; color: var(--text-main); }
 .dash-legend-dot { width: 10px; height: 10px; border-radius: 999px; display: inline-block; margin-right: 8px; }
 .dash-progress-list { display: flex; flex-direction: column; gap: 14px; }
 .dash-progress-row { display: flex; flex-direction: column; gap: 6px; }
-.dash-progress-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; }
+.dash-progress-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--text-main); }
 .dash-progress-track { height: 10px; border-radius: 999px; background: var(--neutral-bg); overflow: hidden; }
 .dash-progress-fill { height: 100%; border-radius: 999px; transition: width var(--transition-base); }
 .dash-mini-list { display: flex; flex-direction: column; gap: 10px; }
@@ -16,7 +16,7 @@
 .dash-mini-title { margin: 0; font-size: 14px; font-weight: 600; color: var(--text-main); }
 .dash-mini-meta { margin: 2px 0 0; font-size: 12px; color: var(--text-muted); }
 .dash-range-tabs { display: inline-flex; background: var(--bg-subtle); padding: 3px; border-radius: 10px; border: 1px solid var(--border-color); }
-.dash-range-btn { border: none; background: transparent; padding: 5px 10px; border-radius: 7px; font-size: 12px; font-weight: 600; color: var(--text-muted); cursor: pointer; }
+.dash-range-btn { border: none; background: transparent; padding: 5px 10px; border-radius: 7px; font-size: 12px; font-weight: 700; color: var(--text-secondary); cursor: pointer; }
 .dash-range-btn.is-active { background: #ffffff; color: var(--primary); box-shadow: var(--shadow-sm); }
 @media (max-width: 1120px) { .dash-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dash-charts-grid, .dash-bottom-grid { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .dash-stats-grid { grid-template-columns: 1fr; } }

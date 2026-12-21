@@ -1,10 +1,143 @@
-.report-card { max-width: 780px; }
-.report-form { display: flex; flex-direction: column; gap: 18px; }
-.report-type-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.report-type-btn { min-height: 44px; border-radius: 12px; border: 1.5px solid var(--border-color); background: var(--bg-subtle); color: var(--text-secondary); font-weight: 600; cursor: pointer; transition: all var(--transition-fast); }
-.report-type-btn.is-lost { background: var(--lost-bg); border-color: #fca5a5; color: var(--lost-text); }
-.report-type-btn.is-found { background: var(--found-bg); border-color: #86efac; color: var(--found-text); }
-.report-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.report-found-box { padding: 16px; border-radius: 14px; background: var(--bg-subtle); border: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 14px; }
-.report-actions { display: flex; justify-content: flex-end; gap: 10px; padding-top: 6px; }
-@media (max-width: 640px) { .report-grid-2 { grid-template-columns: 1fr; } }
+.report-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 20px;
+  align-items: start;
+}
+
+.report-main-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.report-extras-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.report-card {
+  width: 100%;
+  min-width: 0;
+}
+
+.report-aside {
+  position: sticky;
+  top: 92px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.report-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.report-type-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.report-type-btn {
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.report-type-btn.is-lost {
+  background: var(--lost-bg);
+  border-color: #fca5a5;
+  color: var(--lost-text);
+}
+
+.report-type-btn.is-found {
+  background: var(--found-bg);
+  border-color: #86efac;
+  color: var(--found-text);
+}
+
+.report-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.report-found-box {
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.report-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.report-info-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.report-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.45;
+}
+
+.report-info-item strong {
+  color: var(--text-main);
+}
+
+.report-tips-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+@media (max-width: 1100px) {
+  .report-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .report-aside {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .report-grid-2,
+  .report-extras-grid {
+    grid-template-columns: 1fr;
+  }
+}

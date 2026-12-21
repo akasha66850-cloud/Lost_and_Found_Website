@@ -50,8 +50,26 @@ function AuthPage({ initialMode = 'signin' }) {
       if (result.status === 'complete') {
         await setSignInActive({ session: result.createdSessionId });
         navigate('/dashboard', { replace: true });
+      } else if (
+        result.status === 'needs_second_factor' ||
+        result.status === 'needs_client_trust'
+      ) {
+        const emailFactor = result.supportedSecondFactors?.find(
+          (f) => f.strategy === 'email_code'
+        );
+        if (emailFactor) {
+          await signIn.prepareSecondFactor({
+            strategy: 'email_code',
+            emailAddressId: emailFactor.emailAddressId,
+          });
+          setCode('');
+          setMode('verify-signin');
+          setInfo('Enter the verification code sent to your email to complete sign in.');
+        } else {
+          setError('Additional verification (' + result.status + ') is required by your Clerk instance settings.');
+        }
       } else {
-        setError('Additional verification is required by your Clerk instance settings.');
+        setError('Additional verification (' + result.status + ') is required by your Clerk instance settings.');
       }
     } catch (err) {
       setError(getClerkError(err, 'Invalid email or password.'));
@@ -80,7 +98,7 @@ function AuthPage({ initialMode = 'signin' }) {
       return;
     }
 
-    const parts = trimmedName.split(/s+/);
+    const parts = trimmedName.split(/\s+/);
     const firstName = parts[0];
     const lastName = parts.slice(1).join(' ') || undefined;
 
@@ -103,6 +121,29 @@ function AuthPage({ initialMode = 'signin' }) {
       }
     } catch (err) {
       setError(getClerkError(err, 'Could not create account.'));
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleVerifySignIn = async (e) => {
+    e.preventDefault();
+    if (!signInLoaded) return;
+    setError('');
+    setLoading(true);
+    try {
+      const result = await signIn.attemptSecondFactor({
+        strategy: 'email_code',
+        code: code.trim(),
+      });
+      if (result.status === 'complete') {
+        await setSignInActive({ session: result.createdSessionId });
+        navigate('/dashboard', { replace: true });
+      } else {
+        setError('Verification incomplete. Please check the code.');
+      }
+    } catch (err) {
+      setError(getClerkError(err, 'Invalid verification code.'));
     } finally {
       setLoading(false);
     }
@@ -236,6 +277,34 @@ function AuthPage({ initialMode = 'signin' }) {
                 Enter the code sent to your email and choose a new password.
               </p>
             </>
+          )}
+
+          {mode === 'verify-signin' && (
+            <form onSubmit={handleVerifySignIn} className="campus-form">
+              <div className="campus-field">
+                <label htmlFor="verify-signin-code">Verification code</label>
+                <input
+                  id="verify-signin-code"
+                  type="text"
+                  placeholder="Enter 6-digit code"
+                  value={code}
+                  onChange={(e) => { setCode(e.target.value); setError(''); }}
+                  required
+                />
+              </div>
+              <button type="submit" className="campus-submit-btn" disabled={loading}>
+                {loading ? 'Verifying…' : 'Verify & Sign In'}
+              </button>
+              <div className="campus-card-footer">
+                <button
+                  type="button"
+                  className="campus-link-btn"
+                  onClick={() => switchMode('signin')}
+                >
+                  Back to Sign in
+                </button>
+              </div>
+            </form>
           )}
 
           {mode === 'verify' && (

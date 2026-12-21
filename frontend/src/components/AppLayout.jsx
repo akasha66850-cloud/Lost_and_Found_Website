@@ -91,11 +91,24 @@ export default function AppLayout({ children }) {
     subtitle: 'Item Management System',
   };
 
+  const rawDisplayName =
+    user?.firstName &&
+    user?.lastName &&
+    user.firstName.trim().toLowerCase() === user.lastName.trim().toLowerCase()
+      ? user.firstName.trim()
+      : user?.fullName ||
+        user?.firstName ||
+        user?.primaryEmailAddress?.emailAddress?.split('@')[0] ||
+        'Campus User';
+  const nameTokens = rawDisplayName.trim().split(/\s+/);
+  const half = Math.floor(nameTokens.length / 2);
   const displayName =
-    user?.fullName ||
-    user?.firstName ||
-    user?.primaryEmailAddress?.emailAddress?.split('@')[0] ||
-    'Campus User';
+    nameTokens.length >= 2 &&
+    nameTokens.length % 2 === 0 &&
+    nameTokens.slice(0, half).join(' ').toLowerCase() ===
+      nameTokens.slice(half).join(' ').toLowerCase()
+      ? nameTokens.slice(0, half).join(' ')
+      : rawDisplayName;
 
   const mainMenu = [
     { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -209,18 +222,21 @@ export default function AppLayout({ children }) {
                   </NavLink>
                 );
               })}
-              <button
-                type="button"
-                className="app-nav-item"
-                onClick={() => signOut({ redirectUrl: '/#/' })}
-                title={collapsed ? 'Logout' : undefined}
-              >
-                <LogOut size={18} aria-hidden="true" />
-                <span className="app-nav-text">Logout</span>
-              </button>
             </div>
           </div>
         </nav>
+
+        <div className="app-sidebar-footer">
+          <button
+            type="button"
+            className="app-nav-item"
+            onClick={() => signOut({ redirectUrl: '/#/' })}
+            title={collapsed ? 'Logout' : undefined}
+          >
+            <LogOut size={18} aria-hidden="true" />
+            <span className="app-nav-text">Logout</span>
+          </button>
+        </div>
       </aside>
 
       <div className={`app-main-wrap ${collapsed ? 'is-collapsed' : ''}`}>

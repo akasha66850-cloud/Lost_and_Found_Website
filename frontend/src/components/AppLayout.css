@@ -354,3 +354,8 @@
     padding: 16px 16px 32px;
   }
 }
+.app-sidebar-footer {
+  padding: 12px;
+  border-top: 1px solid var(--sidebar-border);
+  margin-top: auto;
+}
