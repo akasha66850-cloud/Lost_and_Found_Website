@@ -328,3 +328,53 @@ MIT License — free to use, modify, and distribute.
 1. **Analytics Dashboard (`/dashboard`)**: Stat cards, Lost vs Found donut, and monthly trend bar chart.
 2. **Report an Item with Camera Capture (`/report`)**: Side-by-side Take Photo modal and drag-and-drop upload.
 3. **Claims on My Items (`/claims-on-my-items`)**: Side-by-side verification answer comparison and two-sided handover panel.
+
+
+---
+
+## 📸 End-to-End Workflow Walkthrough
+
+1. **Report an Item (Empty Form, Camera/Upload & Live Preview)**  
+   ![Report an Item Empty](docs/screenshots/01-report-item-empty.jpg)
+
+2. **Fill Item Details & Upload Photo**  
+   ![Report an Item Filled](docs/screenshots/02-report-item-filled.jpg)
+
+3. **Manage Posted Item in My Items**  
+   ![My Items](docs/screenshots/03-my-items.jpg)
+
+4. **Browse All Items & Search/Filter**  
+   ![Browse All Items](docs/screenshots/04-browse-all-items.jpg)
+
+5. **Locate Open Lost Item ("I found this")**  
+   ![Browse Filtered Item](docs/screenshots/05-browse-filtered-item.png)
+
+6. **Submit Found Report with Proof Photo**  
+   ![Submit Claim Modal](docs/screenshots/06-submit-claim-modal.jpg)
+
+7. **Owner Receives Email Notification (`New Found Report`)**  
+   ![Email New Found Report](docs/screenshots/07-email-new-found-report.png)
+
+8. **Owner Reviews Pending Claim & Proof Photo**  
+   ![Claims on My Items Pending](docs/screenshots/08-claims-on-my-items-pending.png)
+
+9. **Owner Approves the Claim**  
+   ![Claims on My Items Approve](docs/screenshots/09-claims-on-my-items-approve.png)
+
+10. **Finder Receives Approval Email with Owner Contact & 7-Day Deadline**  
+    ![Email Claim Approved](docs/screenshots/10-email-claim-approved.png)
+
+11. **Two-Sided Handover in Progress (Owner View)**  
+    ![Handover In Progress Owner](docs/screenshots/11-handover-in-progress-owner.png)
+
+12. **Finder Confirms Handover in My Claims**  
+    ![My Claims Confirm Handover](docs/screenshots/12-my-claims-confirm-handover.png)
+
+13. **Handover Completed Email (Owner Inbox)**  
+    ![Email Handover Completed Owner](docs/screenshots/13-email-handover-completed-owner.png)
+
+14. **Handover Completed Email (Finder Inbox)**  
+    ![Email Handover Completed Finder](docs/screenshots/14-email-handover-completed-finder.png)
+
+15. **Sample Item Photo Used in Demo**  
+    ![Sample Item Watch](docs/screenshots/15-sample-item-watch.jpg)
