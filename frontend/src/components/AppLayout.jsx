@@ -230,7 +230,7 @@ export default function AppLayout({ children }) {
           <button
             type="button"
             className="app-nav-item"
-            onClick={async () => { await signOut(); navigate('/', { replace: true }); }}
+            onClick={async () => { await signOut(); window.location.hash = '#/'; window.location.reload(); }}
             title={collapsed ? 'Logout' : undefined}
           >
             <LogOut size={18} aria-hidden="true" />
