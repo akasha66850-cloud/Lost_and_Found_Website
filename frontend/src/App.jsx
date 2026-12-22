@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import { ClerkProvider, Show, useAuth } from '@clerk/react';
+import { ClerkProvider, useAuth } from '@clerk/react';
 import AuthPage from './components/AuthPage';
 import AppLayout from './components/AppLayout';
 import DashboardPage from './pages/DashboardPage';
@@ -43,6 +43,40 @@ function ProtectedShell() {
   );
 }
 
+function AuthGate() {
+  const { isLoaded, isSignedIn } = useAuth();
+
+  if (!isLoaded) {
+    return (
+      <div
+        style={{
+          minHeight: '100vh',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          background: 'var(--bg-canvas)',
+          color: 'var(--text-secondary)',
+          fontWeight: 600,
+        }}
+      >
+        Loading Campus Portal...
+      </div>
+    );
+  }
+
+  if (isSignedIn) {
+    return <ProtectedShell />;
+  }
+
+  return (
+    <Routes>
+      <Route path="/" element={<AuthPage initialMode="signin" />} />
+      <Route path="/register" element={<AuthPage initialMode="signup" />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
+}
+
 function App() {
   if (!PUBLISHABLE_KEY) {
     return (
@@ -57,16 +91,7 @@ function App() {
       <ClerkTokenBridge />
       <ToastProvider>
         <Router>
-          <Show when="signed-in">
-            <ProtectedShell />
-          </Show>
-          <Show when="signed-out">
-            <Routes>
-              <Route path="/" element={<AuthPage initialMode="signin" />} />
-              <Route path="/register" element={<AuthPage initialMode="signup" />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          </Show>
+          <AuthGate />
         </Router>
       </ToastProvider>
     </ClerkProvider>
