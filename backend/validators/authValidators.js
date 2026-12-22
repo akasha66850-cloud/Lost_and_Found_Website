@@ -19,8 +19,8 @@ const registerValidator = [
   body('password')
     .isString()
     .withMessage('Password must be a string')
-    .isLength({ min: 15, max: 64 })
-    .withMessage('Password must be between 15 and 64 characters')
+    .isLength({ min: 8, max: 64 })
+    .withMessage('Password must be between 8 and 64 characters')
     .matches(/^(?=.*[A-Za-z])(?=.*\d)/)
     .withMessage('Password must contain at least one letter and one number'),
 ];
@@ -60,8 +60,8 @@ const resetPasswordValidator = [
   body('password')
     .isString()
     .withMessage('Password must be a string')
-    .isLength({ min: 15, max: 64 })
-    .withMessage('Password must be between 15 and 64 characters')
+    .isLength({ min: 8, max: 64 })
+    .withMessage('Password must be between 8 and 64 characters')
     .matches(/^(?=.*[A-Za-z])(?=.*\d)/)
     .withMessage('Password must contain at least one letter and one number'),
 ];

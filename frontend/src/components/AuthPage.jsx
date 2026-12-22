@@ -89,8 +89,8 @@ function AuthPage({ initialMode = 'signin' }) {
       setError('Please enter your full name.');
       return;
     }
-    if (password.length < 15) {
-      setError('Password must be at least 15 characters.');
+    if (password.length < 8) {
+      setError('Password must be at least 8 characters.');
       return;
     }
     if (password !== confirmPassword) {
@@ -413,7 +413,7 @@ function AuthPage({ initialMode = 'signin' }) {
                   <input
                     id="reg-password"
                     type={showPassword ? 'text' : 'password'}
-                    placeholder="At least 15 characters"
+                    placeholder="At least 8 characters"
                     value={password}
                     onChange={(e) => { setPassword(e.target.value); setError(''); }}
                     required
@@ -515,7 +515,7 @@ function AuthPage({ initialMode = 'signin' }) {
                 <input
                   id="reset-new-pw"
                   type="password"
-                  placeholder="At least 15 characters"
+                  placeholder="At least 8 characters"
                   value={newPassword}
                   onChange={(e) => { setNewPassword(e.target.value); setError(''); }}
                   required

@@ -293,7 +293,7 @@ Email notifications are sent fire-and-forget after claim/handover DB updates suc
 
 - Never commit `.env` to version control — both `backend/.gitignore` and `frontend/.gitignore` exclude `.env`.
 - Set `CLIENT_URL` in `backend/.env` to your production frontend origin(s).
-- `auth.js` enforces a 15-character minimum password length on legacy endpoints; configure the same minimum length in your Clerk Dashboard under **User & authentication → Password**.
+- `auth.js` enforces a 8-character minimum password length on legacy endpoints; configure the same minimum length in your Clerk Dashboard under **User & authentication → Password**.
 
 ---
 
