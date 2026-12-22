@@ -1,13 +1,12 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { useClerk, useUser } from '@clerk/react';
-import { User, Shield, LogOut, Save } from 'lucide-react';
+import { useUser } from '@clerk/react';
+import { User, Save } from 'lucide-react';
 import api from '../api/axios';
 import { useToast } from '../context/ToastContext';
 import { Badge, Button, Card, Skeleton } from '../components/ui';
 
 export default function AccountSettingsPage() {
   const { user: clerkUser } = useUser();
-  const { openUserProfile, signOut } = useClerk();
   const { showToast } = useToast();
 
   const [profile, setProfile] = useState(null);
@@ -120,26 +119,6 @@ export default function AccountSettingsPage() {
             </Button>
           </div>
         </form>
-      </Card>
-
-      <Card>
-        <div className="ui-card-header">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <Shield size={18} color="var(--primary)" />
-            <div>
-              <h2 className="ui-card-title">Security &amp; Session</h2>
-              <p className="ui-card-subtitle">Manage your password, connected emails, and active sessions via Clerk</p>
-            </div>
-          </div>
-        </div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-          <Button variant="secondary" onClick={() => openUserProfile()}>
-            <Shield size={15} /> Manage Account
-          </Button>
-          <Button variant="danger" onClick={() => signOut({ redirectUrl: '/#/' })}>
-            <LogOut size={15} /> Sign Out
-          </Button>
-        </div>
       </Card>
     </div>
   );
