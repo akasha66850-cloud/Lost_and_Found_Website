@@ -1,20 +1,38 @@
-import React, { useEffect } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { ClerkProvider, useAuth } from '@clerk/react';
-import AuthPage from './components/AuthPage';
 import AppLayout from './components/AppLayout';
-import DashboardPage from './pages/DashboardPage';
-import BrowseItemsPage from './pages/BrowseItemsPage';
-import ReportItemPage from './pages/ReportItemPage';
-import MyItemsPage from './pages/MyItemsPage';
-import MyClaimsPage from './pages/MyClaimsPage';
-import ClaimsOnMyItemsPage from './pages/ClaimsOnMyItemsPage';
-import NotificationsPage from './pages/NotificationsPage';
-import AccountSettingsPage from './pages/AccountSettingsPage';
 import { ToastProvider } from './context/ToastContext';
 import { setAuthTokenGetter } from './api/axios';
 
+const AuthPage = lazy(() => import('./components/AuthPage'));
+const DashboardPage = lazy(() => import('./pages/DashboardPage'));
+const BrowseItemsPage = lazy(() => import('./pages/BrowseItemsPage'));
+const ReportItemPage = lazy(() => import('./pages/ReportItemPage'));
+const MyItemsPage = lazy(() => import('./pages/MyItemsPage'));
+const MyClaimsPage = lazy(() => import('./pages/MyClaimsPage'));
+const ClaimsOnMyItemsPage = lazy(() => import('./pages/ClaimsOnMyItemsPage'));
+const NotificationsPage = lazy(() => import('./pages/NotificationsPage'));
+const AccountSettingsPage = lazy(() => import('./pages/AccountSettingsPage'));
+
 const PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
+
+function PageFallback({ label = 'Loading...' }) {
+  return (
+    <div
+      style={{
+        minHeight: '45vh',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        color: 'var(--text-secondary)',
+        fontWeight: 600,
+      }}
+    >
+      {label}
+    </div>
+  );
+}
 
 function ClerkTokenBridge() {
   const { getToken } = useAuth();
@@ -27,18 +45,20 @@ function ClerkTokenBridge() {
 function ProtectedShell() {
   return (
     <AppLayout>
-      <Routes>
-        <Route path="/" element={<Navigate to="/dashboard" replace />} />
-        <Route path="/dashboard" element={<DashboardPage />} />
-        <Route path="/items" element={<BrowseItemsPage />} />
-        <Route path="/report" element={<ReportItemPage />} />
-        <Route path="/my-items" element={<MyItemsPage />} />
-        <Route path="/my-claims" element={<MyClaimsPage />} />
-        <Route path="/claims-on-my-items" element={<ClaimsOnMyItemsPage />} />
-        <Route path="/notifications" element={<NotificationsPage />} />
-        <Route path="/settings" element={<AccountSettingsPage />} />
-        <Route path="*" element={<Navigate to="/dashboard" replace />} />
-      </Routes>
+      <Suspense fallback={<PageFallback />}>
+        <Routes>
+          <Route path="/" element={<Navigate to="/dashboard" replace />} />
+          <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/items" element={<BrowseItemsPage />} />
+          <Route path="/report" element={<ReportItemPage />} />
+          <Route path="/my-items" element={<MyItemsPage />} />
+          <Route path="/my-claims" element={<MyClaimsPage />} />
+          <Route path="/claims-on-my-items" element={<ClaimsOnMyItemsPage />} />
+          <Route path="/notifications" element={<NotificationsPage />} />
+          <Route path="/settings" element={<AccountSettingsPage />} />
+          <Route path="*" element={<Navigate to="/dashboard" replace />} />
+        </Routes>
+      </Suspense>
     </AppLayout>
   );
 }
@@ -69,11 +89,13 @@ function AuthGate() {
   }
 
   return (
-    <Routes>
-      <Route path="/" element={<AuthPage initialMode="signin" />} />
-      <Route path="/register" element={<AuthPage initialMode="signup" />} />
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+    <Suspense fallback={<PageFallback label="Loading sign in..." />}>
+      <Routes>
+        <Route path="/" element={<AuthPage initialMode="signin" />} />
+        <Route path="/register" element={<AuthPage initialMode="signup" />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </Suspense>
   );
 }
 

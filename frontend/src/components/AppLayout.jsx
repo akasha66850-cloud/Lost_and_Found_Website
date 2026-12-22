@@ -72,10 +72,9 @@ export default function AppLayout({ children }) {
     let active = true;
     const fetchPendingBadge = async () => {
       try {
-        const res = await api.get('/api/claims/received');
+        const res = await api.get('/api/claims/received/count');
         if (!active) return;
-        const count = (res.data || []).filter((c) => c.status === 'pending').length;
-        setPendingClaimsCount(count);
+        setPendingClaimsCount(res.data?.pendingCount || 0);
       } catch {
         // Non-blocking badge fetch
       }

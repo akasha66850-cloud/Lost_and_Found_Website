@@ -194,6 +194,23 @@ router.get('/mine', async (req, res, next) => {
   }
 });
 
+// GET /api/claims/received/count — Lightweight pending claims count for sidebar badge
+router.get('/received/count', async (req, res, next) => {
+  try {
+    const myItems = await Item.find({ postedBy: req.user.id }).select('_id').lean();
+    if (myItems.length === 0) {
+      return res.status(200).json({ pendingCount: 0 });
+    }
+    const pendingCount = await Claim.countDocuments({
+      item: { $in: myItems.map((it) => it._id) },
+      status: 'pending',
+    });
+    return res.status(200).json({ pendingCount });
+  } catch (err) {
+    next(err);
+  }
+});
+
 // GET /api/claims/received — Claims on items owned by the current user
 router.get('/received', async (req, res, next) => {
   try {
