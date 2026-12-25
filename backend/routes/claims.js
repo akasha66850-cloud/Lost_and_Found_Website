@@ -1,4 +1,16 @@
 const express = require('express');
+const { waitUntil } = require('@vercel/functions');
+
+// Keep fire-and-forget mail alive on Vercel Serverless after res.json() returns
+const runInBackground = (promise) => {
+  const safe = Promise.resolve(promise).catch(() => {});
+  try {
+    waitUntil(safe);
+  } catch {
+    // No-op outside Vercel request context (local / unit tests)
+  }
+};
+
 const router = express.Router();
 const Claim = require('../models/Claim');
 const Item = require('../models/Item');
