@@ -135,7 +135,7 @@ router.post(
       });
 
       // Fire-and-forget so mail latency/failures never block or alter the API response
-      notifyClaimReceived({ claimId: claim._id }).catch(() => {});
+      runInBackground(notifyClaimReceived({ claimId: claim._id }));
       return res.status(201).json(claim);
     } catch (err) {
       if (uploadedProof?.publicId) {
@@ -366,7 +366,7 @@ router.patch(
         status: 'pending',
       });
 
-      notifyClaimApprovedAndOnHold({ claimId: approvedClaim._id }).catch(() => {});
+      runInBackground(notifyClaimApprovedAndOnHold({ claimId: approvedClaim._id }));
       return res.status(200).json({
         claim: approvedClaim,
         item: claimedItem,
@@ -416,7 +416,7 @@ router.patch(
         return res.status(409).json({ message: 'Only pending claims can be rejected' });
       }
 
-      notifyClaimRejected({ claimId: updatedClaim._id }).catch(() => {});
+      runInBackground(notifyClaimRejected({ claimId: updatedClaim._id }));
       return res.status(200).json(updatedClaim);
     } catch (err) {
       next(err);
@@ -514,7 +514,7 @@ router.patch('/:id/confirm-handover', validateObjectId('id'), validate, async (r
         { $set: { status: 'returned' } },
         { new: true }
       );
-      notifyHandoverCompleted({ claimId: (completedClaim || updatedClaim)._id }).catch(() => {});
+      runInBackground(notifyHandoverCompleted({ claimId: (completedClaim || updatedClaim)._id }));
       return res.status(200).json({ claim: completedClaim || updatedClaim, item: returnedItem });
     }
 
@@ -574,7 +574,7 @@ router.patch(
         await deleteImage(failedClaim.proofImage.publicId);
       }
 
-      notifyHandoverFailed({ claimId: failedClaim._id, triggeredByUserId: req.user.id, reason }).catch(() => {});
+      runInBackground(notifyHandoverFailed({ claimId: failedClaim._id, triggeredByUserId: req.user.id, reason }));
       return res.status(200).json({ claim: failedClaim, item: reopenedItem });
     } catch (err) {
       next(err);
