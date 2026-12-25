@@ -193,6 +193,10 @@ function AuthPage({ initialMode = 'signin' }) {
     e.preventDefault();
     if (!signInLoaded) return;
     setError('');
+    if (newPassword.length < 8) {
+      setError('Password must be at least 8 characters.');
+      return;
+    }
     setLoading(true);
     try {
       const result = await signIn.attemptFirstFactor({
