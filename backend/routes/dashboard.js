@@ -134,6 +134,7 @@ router.get('/stats', async (req, res, next) => {
 
     const recoveryRate = c.total > 0 ? Math.round((c.returned / c.total) * 1000) / 10 : 0;
 
+    res.set('Cache-Control', 'private, max-age=15, stale-while-revalidate=30');
     return res.status(200).json({
       totals: {
         total: c.total,

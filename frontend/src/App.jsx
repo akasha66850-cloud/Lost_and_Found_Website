@@ -6,7 +6,8 @@ import { ToastProvider } from './context/ToastContext';
 import { setAuthTokenGetter } from './api/axios';
 
 const AuthPage = lazy(() => import('./components/AuthPage'));
-const DashboardPage = lazy(() => import('./pages/DashboardPage'));
+const loadDashboardPage = () => import('./pages/DashboardPage');
+const DashboardPage = lazy(loadDashboardPage);
 const BrowseItemsPage = lazy(() => import('./pages/BrowseItemsPage'));
 const ReportItemPage = lazy(() => import('./pages/ReportItemPage'));
 const MyItemsPage = lazy(() => import('./pages/MyItemsPage'));
@@ -83,6 +84,10 @@ function AuthGate() {
       </div>
     );
   }
+
+  useEffect(() => {
+    if (isSignedIn) loadDashboardPage();
+  }, [isSignedIn]);
 
   if (isSignedIn) {
     return <ProtectedShell />;

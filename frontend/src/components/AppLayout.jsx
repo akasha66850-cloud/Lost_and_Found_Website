@@ -69,21 +69,27 @@ export default function AppLayout({ children }) {
   }, [location.pathname]);
 
   useEffect(() => {
-    let active = true;
-    const fetchPendingBadge = async () => {
-      try {
-        const res = await api.get('/api/claims/received/count');
-        if (!active) return;
-        setPendingClaimsCount(res.data?.pendingCount || 0);
-      } catch {
-        // Non-blocking badge fetch
-      }
+    const onBadgeUpdate = (e) => {
+      if (typeof e.detail === 'number') setPendingClaimsCount(e.detail);
     };
-    fetchPendingBadge();
+    window.addEventListener('pending-claims-updated', onBadgeUpdate);
+
+    // DashboardPage already returns pendingClaimsCount; skip extra request when landing on /dashboard
+    let active = true;
+    if (location.pathname !== '/dashboard') {
+      api
+        .get('/api/claims/received/count')
+        .then((res) => {
+          if (active) setPendingClaimsCount(res.data?.pendingCount || 0);
+        })
+        .catch(() => {});
+    }
+
     return () => {
       active = false;
+      window.removeEventListener('pending-claims-updated', onBadgeUpdate);
     };
-  }, []);
+  }, [location.pathname]);
 
   const meta = PAGE_META[location.pathname] || {
     title: 'Campus Lost & Found',

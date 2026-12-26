@@ -20,6 +20,7 @@ export default function DashboardPage() {
     try {
       const res = await api.get('/api/dashboard/stats', { params: { months: selectedMonths } });
       setStats(res.data);
+      window.dispatchEvent(new CustomEvent('pending-claims-updated', { detail: res.data?.pendingClaimsCount ?? 0 }));
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to load dashboard analytics.');
     } finally {

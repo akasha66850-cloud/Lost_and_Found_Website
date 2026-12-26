@@ -1,5 +1,4 @@
-const rateLimit = require('express-rate-limit');
-const { ipKeyGenerator } = rateLimit;
+const { rateLimit, ipKeyGenerator } = require('express-rate-limit');
 
 const rateLimitMessage = { message: 'Too many requests, try again later' };
 
@@ -36,7 +35,7 @@ const claimLimiter = rateLimit({
   ...baseOptions,
   windowMs: 60 * 60 * 1000,
   max: 10,
-  keyGenerator: (req) => req.user?.id || req.ip,
+  keyGenerator: (req) => req.user?.id || ipKeyGenerator(req.ip),
 });
 
 // Item creation limiter: 20 per hour per authenticated user
@@ -44,7 +43,7 @@ const itemCreateLimiter = rateLimit({
   ...baseOptions,
   windowMs: 60 * 60 * 1000,
   max: 20,
-  keyGenerator: (req) => req.user?.id || req.ip,
+  keyGenerator: (req) => req.user?.id || ipKeyGenerator(req.ip),
 });
 
 // Forgot-password limiter: 5 requests / 15 min per IP
