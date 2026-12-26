@@ -67,6 +67,10 @@ function ProtectedShell() {
 function AuthGate() {
   const { isLoaded, isSignedIn } = useAuth();
 
+  useEffect(() => {
+    if (isSignedIn) loadDashboardPage();
+  }, [isSignedIn]);
+
   if (!isLoaded) {
     return (
       <div
@@ -85,9 +89,6 @@ function AuthGate() {
     );
   }
 
-  useEffect(() => {
-    if (isSignedIn) loadDashboardPage();
-  }, [isSignedIn]);
 
   if (isSignedIn) {
     return <ProtectedShell />;
